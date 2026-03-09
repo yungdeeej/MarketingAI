@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #0A0A0F;
+  --bg-surface: #111118;
+  --bg-elevated: #18181F;
+  --bg-hover: #1E1E28;
+  --border: rgba(255,255,255,0.07);
+  --border-strong: rgba(255,255,255,0.12);
+  --accent: #6C63FF;
+  --accent-hover: #7D75FF;
+  --accent-muted: rgba(108,99,255,0.15);
+  --text-primary: #F0F0F5;
+  --text-secondary: #8B8B9E;
+  --text-muted: #5A5A70;
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --error: #EF4444;
+  --info: #3B82F6;
+  --status-draft: #5A5A70;
+  --status-approved: #3B82F6;
+  --status-scheduled: #F59E0B;
+  --status-published: #22C55E;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Syne', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-white font-medium tracking-wide rounded-button h-9 px-4
+    transition-all duration-100 hover:bg-accent-hover active:scale-[0.97];
+    box-shadow: none;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 20px rgba(108,99,255,0.3);
+  }
+
+  .btn-secondary {
+    @apply bg-transparent border border-border text-text-primary font-medium rounded-button h-9 px-4
+    transition-all duration-100 hover:bg-elevated hover:border-border-strong active:scale-[0.97];
+  }
+
+  .btn-cta {
+    @apply btn-primary h-11 text-base;
+  }
+
+  .btn-destructive {
+    @apply bg-error/10 text-error border border-error/20 font-medium rounded-button h-9 px-4
+    transition-all duration-100 hover:bg-error/20 active:scale-[0.97];
+  }
+
+  .card {
+    @apply bg-surface border border-border rounded-card transition-all duration-150;
+  }
+  .card:hover {
+    @apply border-border-strong bg-elevated;
+  }
+
+  .input {
+    @apply bg-elevated border border-border rounded-button px-3 py-2 text-text-primary text-body
+    placeholder:text-text-muted transition-colors duration-150
+    focus:border-accent focus:outline-none;
+  }
+  .input:focus {
+    box-shadow: 0 0 0 3px rgba(108,99,255,0.15);
+  }
+
+  .status-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-badge text-meta font-medium;
+  }
+
+  .skeleton {
+    @apply bg-gradient-to-r from-elevated via-hover to-elevated bg-[length:200%_100%] animate-shimmer rounded;
+  }
+}
