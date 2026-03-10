@@ -1,5 +1,5 @@
 import { useQuery, useMutation } from '@tanstack/react-query';
-import { BarChart3, Eye, MousePointer, DollarSign, Sparkles, RefreshCw, Loader2 } from 'lucide-react';
+import { BarChart3, Eye, MousePointer, DollarSign, Sparkles, RefreshCw, Loader2, Download } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import { useCompany } from '../hooks/useCompany';
 import { useToast } from '../hooks/useToast';
@@ -66,9 +66,25 @@ export default function Analytics() {
     .sort((a, b) => (b.performance?.reach || 0) - (a.performance?.reach || 0))
     .slice(0, 10);
 
+  const handleCsvExport = async () => {
+    try {
+      const blob = await api.generate.csvExport(currentCompany.id);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'google-ads-export.csv';
+      a.click(); URL.revokeObjectURL(url);
+      addToast('Google Ads CSV exported', 'success');
+    } catch { addToast('No Google Ads content to export', 'warning'); }
+  };
+
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-h1 text-text-primary">Analytics</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="font-display text-h1 text-text-primary">Analytics</h1>
+        <button onClick={handleCsvExport} className="btn-secondary flex items-center gap-2 text-meta">
+          <Download size={14} /> Export Google Ads CSV
+        </button>
+      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map(({ label, value, icon: Icon }) => (

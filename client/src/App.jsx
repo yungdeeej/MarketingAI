@@ -7,6 +7,7 @@ import Campaigns from './pages/Campaigns';
 import Assets from './pages/Assets';
 import Analytics from './pages/Analytics';
 import BrandSetup from './pages/BrandSetup';
+import Competitors from './pages/Competitors';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
         <Route path="/campaigns" element={<Campaigns />} />
         <Route path="/assets" element={<Assets />} />
         <Route path="/analytics" element={<Analytics />} />
+        <Route path="/competitors" element={<Competitors />} />
         <Route path="/brand" element={<BrandSetup />} />
       </Route>
     </Routes>
