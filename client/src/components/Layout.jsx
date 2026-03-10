@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import {
   LayoutDashboard, Sparkles, Calendar, Megaphone, Image,
-  BarChart3, Building2, ChevronLeft, ChevronRight, Bell, User,
+  BarChart3, Building2, ChevronLeft, ChevronRight, Bell, User, Swords,
 } from 'lucide-react';
 import { useCompany } from '../hooks/useCompany';
 import { useQuery } from '@tanstack/react-query';
@@ -16,6 +16,7 @@ const navItems = [
   { to: '/campaigns', icon: Megaphone, label: 'Campaigns' },
   { to: '/assets', icon: Image, label: 'Assets' },
   { to: '/analytics', icon: BarChart3, label: 'Analytics' },
+  { to: '/competitors', icon: Swords, label: 'Competitors' },
   { to: '/brand', icon: Building2, label: 'Brand Setup' },
 ];
 

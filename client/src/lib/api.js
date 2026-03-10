@@ -11,6 +11,11 @@ async function request(path, options = {}) {
     throw new Error(body.error || `HTTP ${res.status}`);
   }
 
+  const contentType = res.headers.get('content-type') || '';
+  if (contentType.includes('text/csv')) {
+    return res.blob();
+  }
+
   return res.json();
 }
 
@@ -32,6 +37,10 @@ export const api = {
   generate: {
     content: (data) => request('/generate', { method: 'POST', body: JSON.stringify(data) }),
     image: (data) => request('/generate/image', { method: 'POST', body: JSON.stringify(data) }),
+    abVariants: (data) => request('/generate/ab-variants', { method: 'POST', body: JSON.stringify(data) }),
+    score: (data) => request('/generate/score', { method: 'POST', body: JSON.stringify(data) }),
+    competitorAnalysis: (data) => request('/generate/competitor-analysis', { method: 'POST', body: JSON.stringify(data) }),
+    csvExport: (companyId) => request('/generate/csv-export', { method: 'POST', body: JSON.stringify({ company_id: companyId }) }),
   },
   campaigns: {
     list: (companyId) => request(`/campaigns${companyId ? `?company_id=${companyId}` : ''}`),
